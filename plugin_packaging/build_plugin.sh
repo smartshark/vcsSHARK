@@ -1,10 +1,13 @@
 #!/bin/bash
+set -euo pipefail
 
-current=`pwd`
+current=$(pwd)
+rm -rf /tmp/vcsSHARK/
 mkdir -p /tmp/vcsSHARK/
 cp -R ../pyvcsshark /tmp/vcsSHARK/
 cp ../setup.py /tmp/vcsSHARK/
-cp ../vcsshark.py /tmp/vcsSHARK
+cp ../vcsshark.py /tmp/vcsSHARK/
+cp ../vcsSHARK.def /tmp/vcsSHARK/
 cp * /tmp/vcsSHARK/
 cd /tmp/vcsSHARK/
 
