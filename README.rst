@@ -66,6 +66,34 @@ via setup.py
 	$ sudo python3.5 ~/vcsSHARK/setup.py install
 
 
+Container & SLURM Packaging (3.0.0)
+===================================
+
+Standalone Container
+--------------------
+
+**vcsSHARK** can be built standalone from ``Containerfile`` (based on ``python:3.9-slim-bookworm``):
+
+.. code-block:: bash
+
+	$ podman build -f Containerfile -t vcsshark:3.0.0 .
+
+Pass ``--build-arg PYCOSHARK_SPEC="git+https://github.com/<user>/pycoSHARK.git@<ref>"`` to override ``pycoSHARK`` during the build.
+
+serverSHARK / Apptainer Plugin
+------------------------------
+
+For SLURM execution via **serverSHARK** (3.0.0+), build the plugin archive with:
+
+.. code-block:: bash
+
+	$ cd plugin_packaging && ./build_plugin.sh
+
+- ``plugin_packaging/install.sh`` builds ``vcsshark.sif`` from ``vcsSHARK.def`` using ``/shared/$USER/.apptainer`` and ``/local/$USER/apptainer_{tmp,cache}``.
+- ``plugin_packaging/execute.sh`` stages the repository into ``/dev/shm`` (RAM-backed) for fast git reads, runs ``apptainer exec --no-home``, and optionally binds ``PYCOSHARK_DEV`` for local ``pycoSHARK`` debugging.
+- ``plugin_packaging/info.json`` pre-configures SLURM defaults (``queue: "short"``, ``cores_per_job: 4``, ``time_limit: "01:00:00"``, ``mem: "8G"``) and ``log_level: "INFO"``.
+
+
 
 .. NOTE::
 	It is advisable to change the location, where the logs are written to.
