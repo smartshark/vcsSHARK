@@ -54,6 +54,12 @@
 		}
 	],
     "description": "Plugin to get the history of a project from a GIT repository.",
+    "slurm": {
+        "queue": "short",
+        "cores_per_job": 4,
+        "time_limit": "01:00:00",
+        "mem": "8G"
+    },
     "requires": [
     ],
     "arguments": [
@@ -90,6 +96,7 @@
             "required": false,
             "position": 4,
             "type": "execute",
+            "default": "INFO",
             "description": "debug choices (INFO, DEBUG, WARNING, ERROR)"
         },
         {
